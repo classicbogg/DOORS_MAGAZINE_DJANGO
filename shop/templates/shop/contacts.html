@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}catalog{% endblock %}
+{% block content %}
+
+  <main>
+    <div class="container">
+      <h1>Контакты</h1>
+      <p>Свяжитесь с нами любым удобным способом:</p>
+      <p>Телефон: <strong>+7 (495) 123‑45‑67</strong><br />
+        Email: <strong>info@doorstore.com</strong><br/>
+        Адрес: Пушкина
+      </p>
+
+      <h2>Форма обратной связи</h2>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Имя:</label>
+          <input type="text" id="name" name="name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" />
+        </div>
+        <div class="form-group">
+          <label for="message">Сообщение:</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+    </div>
+  </main>
+  {% endblock %}

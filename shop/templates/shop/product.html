@@ -1,0 +1,71 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}catalog{% endblock %}
+{% block content %}
+  <main>
+    <div class="container">
+      <h1>Дверь Модель 1</h1>
+      <div class="product-detail">
+        <div class="product-gallery">
+          <div class="gallery-main">
+           <img id="currentImage" src="{% static 'shop/img/door1-crop1.png' %}" alt="Дверь Модель 1" />
+
+          </div>
+         <div class="gallery-thumbs">
+        <img
+          class="thumb active"
+          src="{% static 'shop/img/door1-crop1.png' %}"
+          alt="Коричневая дверь"
+          data-alt="Модель — коричневая"
+          data-src="{% static 'shop/img/door1-crop1.png' %}"
+          onclick="switchImage(event)"
+          width="80"
+          loading="lazy"
+        />
+
+        <img
+          class="thumb"
+          src="{% static 'shop/img/door1-crop2.png' %}"
+          alt="Белая дверь"
+          data-alt="Модель — белая"
+          data-src="{% static 'shop/img/door1-crop2.png' %}"
+          onclick="switchImage(event)"
+          width="80"
+          loading="lazy"
+        />
+
+        <img
+          class="thumb"
+          src="{% static 'shop/img/door1-crop3.png' %}"
+          alt="Чёрная дверь"
+          data-alt="Модель — чёрная"
+          data-src="{% static 'shop/img/door1-crop3.png' %}"
+          onclick="switchImage(event)"
+          width="80"
+          loading="lazy"
+        />
+      </div>
+        </div>
+        <div class="product-info">
+          <p>Данная модель изготовлена из высококачественного массива дерева и украшена современным минималистичным дизайном. Она обеспечивает отличную тепло- и шумоизоляцию, гармонично вписываясь в любой интерьер.</p>
+          <p class="price">Цена: 15000 ₽</p>
+         <button
+          type="button"
+          class="btn"
+          id="addToCartBtn"
+          data-id="door-001"
+          data-title="Дверь Модель 1"
+          data-price="15000"
+          data-image="{% static 'shop/img/door1-crop1.png' %}">
+          Добавить в корзину
+        </button>
+        </div>
+      </div>
+    </div>
+  </main>
+  {% endblock %}
+{% block scripts %}
+<script src="{% static 'shop/js/product.js' %}" defer></script>
+{% endblock %}
+
+

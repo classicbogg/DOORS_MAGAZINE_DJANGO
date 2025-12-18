@@ -1,0 +1,23 @@
+{% extends 'shop/base.html' %}
+{% block title %}Заказ #{{ order.id }}{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>Заказ #{{ order.id }}</h1>
+    <p><b>Имя:</b> {{ order.name }}</p>
+    <p><b>Телефон:</b> {{ order.phone }}</p>
+    {% if order.address %}<p><b>Адрес:</b> {{ order.address }}</p>{% endif %}
+    {% if order.comment %}<p><b>Комментарий:</b> {{ order.comment }}</p>{% endif %}
+
+    <h2>Состав</h2>
+    <ul>
+      {% for it in order.items.all %}
+        <li>{{ it.product.title }} — {{ it.qty }} шт × {{ it.price }} ₽</li>
+      {% endfor %}
+    </ul>
+
+    <p><b>Итого:</b> {{ order.total_sum }} ₽</p>
+  </div>
+</main>
+{% endblock %}

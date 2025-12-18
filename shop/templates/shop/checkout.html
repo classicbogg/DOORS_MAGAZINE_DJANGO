@@ -1,0 +1,81 @@
+{% extends 'shop/base.html' %}
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>Оформление заказа</h1>
+
+    <div class="cart-layout">
+      <!-- слева: форма + состав заказа -->
+      <div class="cart-list">
+        {% if items %}
+          {% for p, qty, price in items %}
+            <div class="cart-card">
+              {% if p.image %}
+                <img src="{{ p.image.url }}" alt="{{ p.title }}">
+              {% else %}
+                <div class="cart-thumb-placeholder" aria-hidden="true"></div>
+              {% endif %}
+
+              <div>
+                <h3 class="cart-title">
+                  <a href="{% url 'product_detail' slug=p.slug %}">{{ p.title }}</a>
+                </h3>
+                <p class="cart-meta">{{ price }} ₽ / шт</p>
+                <p class="cart-meta"><b>{{ qty }}</b> шт</p>
+              </div>
+
+              <div class="cart-actions">
+                <strong>{{ price|add:0|floatformat:0 }} ₽</strong>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <div class="checkout-form">
+          <h2>Контактные данные</h2>
+
+          <form method="post" class="form checkout-form">
+            {% csrf_token %}
+
+            <label>Имя*</label>
+            <input name="name" required>
+
+            <label>Телефон*</label>
+            <input name="phone" required>
+
+            <label>Адрес</label>
+            <input name="address">
+
+            <label>Комментарий</label>
+            <textarea name="comment" rows="4"></textarea>
+
+            <button class="btn" type="submit">Подтвердить заказ</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- справа: итог -->
+      <aside class="cart-summary">
+        <h2>Итого</h2>
+
+        <div class="summary-row">
+          <span>Товары</span>
+          <strong>{{ total_sum }} ₽</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Доставка</span>
+          <strong>0 ₽</strong>
+        </div>
+
+        <div class="summary-row summary-final">
+          <span>К оплате</span>
+          <strong>{{ total_sum }} ₽</strong>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+{% endblock %}

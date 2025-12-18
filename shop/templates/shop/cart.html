@@ -1,0 +1,88 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>Корзина</h1>
+
+    <div class="cart-layout">
+      <!-- слева: товары -->
+      <div class="cart-list">
+        {% if items %}
+          {% for it in items %}
+            <div class="cart-card">
+              {% if it.product.image %}
+                <img src="{{ it.product.image.url }}" alt="{{ it.product.title }}">
+              {% else %}
+                <div class="cart-thumb-placeholder" aria-hidden="true"></div>
+              {% endif %}
+
+              <div>
+                <h3 class="cart-title">
+                  <a href="{% url 'product_detail' slug=it.product.slug %}">{{ it.product.title }}</a>
+                </h3>
+                <p class="cart-meta">{{ it.product.price }} ₽ / шт</p>
+
+                <div class="qty">
+                  <form action="{% url 'cart_dec' product_id=it.product.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" aria-label="Уменьшить">−</button>
+                  </form>
+
+                  <strong>{{ it.qty }}</strong>
+
+                  <form action="{% url 'cart_inc' product_id=it.product.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" aria-label="Увеличить">+</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="cart-actions">
+                <strong class="cart-line-sum">{{ it.line_sum }} ₽</strong>
+
+                <form action="{% url 'cart_remove' product_id=it.product.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="remove-btn" type="submit">Удалить</button>
+                </form>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="cart-empty">
+            <p>Корзина пуста.</p>
+            <a class="btn" href="{% url 'catalog' %}">Перейти в каталог</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- справа: итог -->
+      <aside class="cart-summary">
+        <h2>Итого</h2>
+
+        <div class="summary-row">
+          <span>Товары ({{ total_qty }} шт)</span>
+          <strong>{{ total_sum }} ₽</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Доставка</span>
+          <strong>0 ₽</strong>
+        </div>
+
+        <div class="summary-row summary-final">
+          <span>К оплате</span>
+          <strong>{{ total_sum }} ₽</strong>
+        </div>
+        <form action="{% url 'checkout' %}" method="get">
+          <button class="btn" type="submit">Оформить заказ</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

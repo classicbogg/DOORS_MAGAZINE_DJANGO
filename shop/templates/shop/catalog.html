@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>Каталог дверей</h1>
+
+    <ul class="product-list">
+      {% for p in products %}
+        <li class="product-card">
+     {% if p.image %}
+      <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    {% endif %}
+        <h3>{{ p.title }}</h3>
+        <p class="price">{{ p.price }} ₽</p>
+<a href="{% url 'product_detail' slug=p.slug %}" class="btn">Подробнее</a>
+        </li>
+      {% empty %}
+        <p>Пока нет товаров.</p>
+      {% endfor %}
+    </ul>
+  </div>
+</main>
+{% endblock %}

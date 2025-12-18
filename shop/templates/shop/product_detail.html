@@ -1,0 +1,51 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>{{ product.title }}</h1>
+    <p class="price">{{ product.price }} ₽</p>
+
+   {% if product.image %}
+  <img id="currentImage" src="{{ product.image.url }}" alt="{{ product.title }}" class="product-main-img">
+{% else %}
+  <p>Фото пока не добавлено.</p>
+{% endif %}
+
+{% if product.images.all %}
+  <div class="gallery-thumbs">
+    {% for im in product.images.all %}
+      <img
+        class="thumb"
+        src="{{ im.image.url }}"
+        alt="{{ product.title }}"
+        data-src="{{ im.image.url }}"
+        onclick="switchImage(event)"
+        width="80"
+        loading="lazy"
+      />
+    {% endfor %}
+  </div>
+{% endif %}
+    {% if product.description %}
+      <p style="margin-top:16px">{{ product.description }}</p>
+    {% endif %}
+
+  <form action="{% url 'cart_add' product_id=product.id %}" method="post">
+  {% csrf_token %}
+    <button class="btn" type="submit">Добавить в корзину</button>
+  </form>
+    <p style="margin-top:18px">
+      <a class="btn" href="{% url 'catalog' %}">← Назад в каталог</a>
+    </p>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'shop/js/product.js' %}" defer></script>
+{% endblock %}
+

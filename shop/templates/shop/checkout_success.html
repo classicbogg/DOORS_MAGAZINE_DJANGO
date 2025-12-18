@@ -1,0 +1,14 @@
+{% extends 'shop/base.html' %}
+{% block title %}Заказ оформлен{% endblock %}
+
+{% block content %}
+<main>
+  <div class="container">
+    <h1>Заказ оформлен ✅</h1>
+    <p>Номер заказа: <b>#{{ order.id }}</b></p>
+    <p>Сумма: <b>{{ order.total_sum }} ₽</b></p>
+    <a class="btn" href="{% url 'catalog' %}">Вернуться в каталог</a>
+    <a class="btn" href="{% url 'order_detail' order_id=order.id %}">Посмотреть заказ</a>
+  </div>
+</main>
+{% endblock %}

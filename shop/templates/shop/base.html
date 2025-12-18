@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DOOR MAGAZINE{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+</head>
+<body>
+
+   <header>
+    <div class="container">
+        <a href="{% url 'index' %}" class="logo">Мир дверей</a>
+        <nav>
+    <ul>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+            <li><a href="{% url 'catalog' %}">Каталог</a></li>
+                <li><a href="{% url 'contacts' %}">Контакты</a></li>
+                    <li>
+                        <a href="{% url 'cart' %}">
+                        Корзина <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+    </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- уникальный контент страниц -->
+  {% block content %}{% endblock %}
+
+  <footer>
+    <div class="container">
+      <p> 2025 Мир дверей. Все права защищены.</p>
+    </div>
+  </footer>
+{% comment %} <script src="{% static 'shop/js/product.js' %}" defer></script>
+<script src="{% static 'shop/js/cart.js' %}" defer></script> {% endcomment %}
+<script src="{% static 'shop/js/cart-badge.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>
