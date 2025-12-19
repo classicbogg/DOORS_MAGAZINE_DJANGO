@@ -3,6 +3,9 @@ from .models import Product
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from .models import Order, OrderItem
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
+
 
 def index(request):
     return render(request, 'shop/index.html')
@@ -160,12 +163,14 @@ def checkout(request):
         # мини-валидация
         if name and phone:
             order = Order.objects.create(
+                user=request.user if request.user.is_authenticated else None,
                 name=name,
                 phone=phone,
                 address=address,
                 comment=comment,
                 total_sum=total_sum
             )
+
             for p, qty, price in items:
                 OrderItem.objects.create(
                     order=order,
@@ -193,4 +198,14 @@ def order_detail(request, order_id):
     return render(request, 'shop/order_detail.html', {'order': order})
 
 
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('index')
+    else:
+        form = UserCreationForm()
 
+    return render(request, 'registration/register.html', {'form': form})

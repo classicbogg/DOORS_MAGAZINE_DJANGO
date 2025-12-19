@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 
 urlpatterns = [
     path('', views.index, name='index'),
@@ -13,6 +15,6 @@ path('cart/dec/<int:product_id>/', views.cart_dec, name='cart_dec'),
 path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
 path('checkout/', views.checkout, name='checkout'),
 path('order/<int:order_id>/', views.order_detail, name='order_detail'),
-
+path('register/', views.register, name='register'),
 ]
 

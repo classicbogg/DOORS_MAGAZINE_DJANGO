@@ -11,25 +11,38 @@
 <body>
 
    <header>
-    <div class="container">
-        <a href="{% url 'index' %}" class="logo">Мир дверей</a>
-        <nav>
-    <ul>
+  <div class="container">
+    <a href="{% url 'index' %}" class="logo">Мир дверей</a>
+
+    <nav aria-label="Основная навигация">
+      <ul>
         <li><a href="{% url 'index' %}">Главная</a></li>
-            <li><a href="{% url 'catalog' %}">Каталог</a></li>
-                <li><a href="{% url 'contacts' %}">Контакты</a></li>
-                    <li>
-                        <a href="{% url 'cart' %}">
-                        Корзина <span class="cart-badge" id="cartCount">0</span>
-                        </a>
-                    </li>
-    </ul>
-      </nav>
-    </div>
-  </header>
+        <li><a href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a href="{% url 'contacts' %}">Контакты</a></li>
 
+        <li>
+          <a href="{% url 'cart' %}">
+            Корзина <span class="cart-badge" id="cartCount">0</span>
+          </a>
+        </li>
 
-  <!-- уникальный контент страниц -->
+        {% if user.is_authenticated %}
+          <li>
+            <form action="{% url 'logout' %}" method="post" style="display:inline">
+              {% csrf_token %}
+              <button type="submit" class="linklike">Выйти</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Войти</a></li>
+          <li><a href="{% url 'register' %}">Регистрация</a></li>
+        {% endif %}
+
+      </ul>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="Сменить тему">🌙</button>
+  </div>
+</header>
   {% block content %}{% endblock %}
 
   <footer>
@@ -40,6 +53,31 @@
 {% comment %} <script src="{% static 'shop/js/product.js' %}" defer></script>
 <script src="{% static 'shop/js/cart.js' %}" defer></script> {% endcomment %}
 <script src="{% static 'shop/js/cart-badge.js' %}" defer></script>
+<script>
+  (function() {
+    const toggleButton = document.getElementById('themeToggle');
+    if (toggleButton) {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'dark') {
+        document.body.classList.add('theme-dark');
+      }
+      function updateIcon() {
+        if (document.body.classList.contains('theme-dark')) {
+          toggleButton.textContent = '☀';
+        } else {
+          toggleButton.textContent = '🌙';
+        }
+      }
+      updateIcon();
+      toggleButton.addEventListener('click', function() {
+        document.body.classList.toggle('theme-dark');
+        const isDark = document.body.classList.contains('theme-dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateIcon();
+      });
+    }
+  })();
+</script>
 {% block scripts %}{% endblock %}
 
 </body>
